@@ -1641,8 +1641,10 @@ function tutupDropdown() {
   if (!ddMenu) return;
   ddMenu.remove(); ddMenu = null;
   document.removeEventListener('pointerdown', ddLuar, true);
-  window.removeEventListener('scroll', tutupDropdown, true);
+  window.removeEventListener('scroll', ddScroll, true);
 }
+// scroll di dalam menu sendiri (daftar panjang) jangan menutupnya; scroll halaman tetap menutup
+function ddScroll(e) { if (!ddMenu || !ddMenu.contains(e.target)) tutupDropdown(); }
 function ddLuar(e) { if (ddMenu && !ddMenu.contains(e.target) && !e.target.classList.contains('dd-hit')) tutupDropdown(); }
 
 function bukaDropdown(sel) {
@@ -1668,7 +1670,7 @@ function bukaDropdown(sel) {
   ddMenu = m;
   const on = m.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
   document.addEventListener('pointerdown', ddLuar, true);
-  window.addEventListener('scroll', tutupDropdown, true);
+  window.addEventListener('scroll', ddScroll, true);
 }
 
 function pakaiDropdown(sel) {
