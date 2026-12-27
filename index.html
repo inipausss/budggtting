@@ -156,6 +156,7 @@
       </button>
     </div>
 
+    <div class="dk-a">
        <div class="section-title-row">
       <h3 class="section-title">Tagihan</h3>
       <button onclick="openPage('bills')" class="btn-sec" style="width: auto; padding: 6px 14px; font-size: 0.8rem;">Kelola</button>
@@ -168,6 +169,8 @@
     </div>
     <div id="budgetContainer" style="margin-bottom: 28px;"></div>
     
+    </div>
+    <div class="dk-b">
     <div class="calendar-card">
       <div class="cal-header">
         <h3 class="section-title" id="calMonthTitle">BULAN INI</h3>
@@ -190,6 +193,7 @@
       <button onclick="openPage('trxAll')" class="btn-sec" style="width: auto; padding: 6px 14px; font-size: 0.8rem;">Lihat semua</button>
     </div>
     <div class="list-card" id="trxTable"></div>
+    </div>
   </main>
 
   <main id="accounts" class="page hidden">
@@ -383,11 +387,21 @@
   </main>
   
   <nav class="bottom-nav">
+    <div class="dk brand-logo"><div class="logo-icon">b.</div><span>Budggt.</span></div>
+    <button class="dk dk-add" onclick="toggleModal('modalTrx')"><i class="fa fa-plus"></i><span>Catat Transaksi</span></button>
     <button class="nav-tab active" id="btn-dashboard" onclick="openPage('dashboard')"><i class="fa fa-table-cells-large"></i><span>Beranda</span></button>
     <button class="nav-tab" id="btn-accounts" onclick="openPage('accounts')"><i class="fa fa-wallet"></i><span>Dompet</span></button>
     <button class="nav-add-btn" onclick="toggleModal('modalTrx')"><i class="fa fa-plus"></i></button>
     <button class="nav-tab" id="btn-analytics" onclick="openPage('analytics')"><i class="fa fa-chart-simple"></i><span>Laporan</span></button>
     <button class="nav-tab" id="btn-profile" onclick="openPage('profile')"><i class="fa fa-user"></i><span>Profil</span></button>
+    <!-- hanya tampil di layar desktop (sidebar); di HP semua .dk tersembunyi -->
+    <div class="dk dk-sep">Lainnya</div>
+    <button class="nav-tab dk" id="btn-budgets" onclick="openPage('budgets')"><i class="fa fa-percent"></i><span>Budget</span></button>
+    <button class="nav-tab dk" id="btn-bills" onclick="openPage('bills')"><i class="fa fa-file-invoice-dollar"></i><span>Tagihan</span></button>
+    <button class="nav-tab dk" id="btn-debts" onclick="openPage('debts')"><i class="fa fa-hand-holding-dollar"></i><span>Utang</span></button>
+    <button class="nav-tab dk" id="btn-gaji" onclick="openGaji()"><i class="fa fa-wand-magic-sparkles"></i><span>Bagi Gaji</span></button>
+    <button class="nav-tab dk" onclick="openWrap()"><i class="fa fa-gift"></i><span>Wrap</span></button>
+    <button class="nav-tab dk" onclick="openTanya()"><i class="fa fa-comments"></i><span>Tanya</span></button>
   </nav>
 
   <div id="modalSettings" class="modal hidden">

@@ -1290,3 +1290,59 @@
   .tq-row { display: flex; gap: 8px; padding-top: 8px; }
   .tq-row .input-field { flex: 1; }
   .tq-send { width: 50px; flex: 0 0 50px; padding: 0; }
+
+
+  /* ===== Tampilan desktop (layar >= 1024px). HP tidak terpengaruh: semua aturan layout ada di dalam media query ===== */
+  .dk-a, .dk-b { display: contents; } /* HP: wrapper tidak membuat kotak */
+  #dashboard .dk-b > .list-card { margin-bottom: 0; } /* sebelumnya "#dashboard > .list-card"; wrapper menambah satu tingkat */
+  .bottom-nav .dk { display: none; }
+
+  @media (min-width: 1024px) {
+    html, body { justify-content: flex-start; }
+    .app-container { flex: 1 1 auto; width: auto; min-width: 0; max-width: none; margin: 0 0 0 264px; padding: 28px 48px 56px; background: var(--bg-main); box-shadow: none; }
+    .top-bar, .page { max-width: 1180px; margin-left: auto; margin-right: auto; }
+    .top-bar { margin-bottom: 8px; justify-content: flex-end; }
+    .top-bar .brand-logo { display: none; }
+    #analytics, #trxAll, #profile, #bills, #debts, #budgets, #gaji, #budgetForm, #analyticsDetail { max-width: 860px; }
+
+    /* sidebar menggantikan bar bawah */
+    .bottom-nav, body.focus-page .bottom-nav {
+      display: flex; top: 0; bottom: 0; left: 0; transform: none; width: 264px; max-width: none;
+      flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 4px;
+      padding: 24px 16px; border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; overflow-y: auto;
+      background: var(--card-bg); -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+    body.focus-page .top-bar { display: flex; }
+    .bottom-nav .dk { display: flex; }
+    .nav-add-btn { display: none; }
+    .dk-sep { margin: 18px 12px 4px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    .bottom-nav .brand-logo { padding: 0 8px 6px; }
+    .dk-add { align-items: center; justify-content: center; gap: 10px; margin: 14px 0 12px; padding: 14px; border: none; border-radius: 16px; background: var(--primary); color: #000; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .nav-tab { flex-direction: row; justify-content: flex-start; align-items: center; gap: 14px; min-width: 0; padding: 12px 16px; border-radius: 16px; font-size: 1.05rem; }
+    .nav-tab i { width: 22px; text-align: center; }
+    .nav-tab span { font-size: 0.92rem; font-weight: 500; }
+    .nav-tab:not(.active):hover { background: var(--circle-bg); color: var(--text-main); }
+
+    /* Beranda: dua kolom */
+    #dashboard { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 28px; align-items: start; }
+    #dashboard > .greeting-section, #dashboard > #backupNag, #dashboard > .main-card { grid-column: 1 / -1; }
+    #dashboard > .section-title-row, #dashboard > .menu-grid { display: none; } /* jalan pintas sudah ada di sidebar */
+    .dk-a, .dk-b { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .main-card { padding: 32px 36px; }
+
+    /* Dompet: dua kolom */
+    #accountGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; align-items: start; }
+    #accountGrid > .wl-section { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; align-items: start; margin-bottom: 18px; }
+    #accountGrid > .wl-section > :is(.wl-head, .wl-empty) { grid-column: 1 / -1; margin-bottom: 0; }
+    #accountGrid .wl-section > :not(.wl-head):not(.wl-empty) { margin-bottom: 0; }
+    .calendar-card { padding: 20px 24px 24px; }
+
+    /* modal: dialog di tengah, bukan lembar dari bawah */
+    .modal { align-items: center; padding: 24px; }
+    .modal-content, #modalTrx .modal-content.trx-page { width: min(520px, 100%); max-width: 520px; max-height: 90vh; border-radius: 28px; border: 1px solid var(--border-color); }
+    #modalTrx .modal-content.trx-page { height: min(860px, 90vh); padding: 0 28px 20px; }
+    .modal:not(.hidden) .modal-content { animation: dkPop 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .modal.closing .modal-content { animation: dkOut 0.18s ease-in forwards; }
+    @keyframes dkPop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+    @keyframes dkOut { to { opacity: 0; transform: scale(0.96); } }
+  }
