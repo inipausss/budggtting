@@ -237,7 +237,7 @@ const WRAP_SLIDE = [
   .w-conf { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .w-conf s { position: absolute; top: -20px; left: var(--x); width: 8px; height: 14px; background: var(--c); border-radius: 2px; opacity: .9; animation: wfall 3.2s linear var(--dl) infinite; }
   @keyframes wfall { to { transform: translateY(105vh) rotate(540deg); } }
-  @media (prefers-reduced-motion: reduce) { #wrap::before, #wrap::after, .w-conf s { animation: none; } .w-a, .w-emo, .w-top .now i { animation-duration: .01s !important; animation-delay: 0s !important; } .w-bar i, .w-ring { transition: none; } }`;
+  @media (prefers-reduced-motion: reduce) { #wrap::before, #wrap::after, .w-conf s { animation: none; } .w-a, .w-emo { animation-duration: .01s !important; animation-delay: 0s !important; } /* bar progres .w-top tidak ikut dipercepat: slide berpindah saat animasinya selesai */ .w-bar i, .w-ring { transition: none; } }`;
   document.head.appendChild(s);
 })();
 
