@@ -83,6 +83,9 @@
     'Bagi': 'Split',
     // ===== Wrap =====
     'transaksi': 'transactions', 'hari': 'days', 'Lihat': 'View', 'Belum ada transaksi untuk dirangkum': 'No transactions to summarize yet',
+    'bulan': 'months', 'Wrap Tahunan': 'Yearly Wrap', 'Lihat Wrap Tahunan ✨': 'See Yearly Wrap ✨', 'setahun penuh, dirangkum.': 'a whole year, wrapped.', 'Selama': 'Over',
+    '00 · WRAP TAHUNAN': '00 · YEARLY WRAP', '03 · BULAN KE BULAN': '03 · MONTH BY MONTH', '06 · TIPE TAHUNAN': '06 · YEAR TYPE',
+    'Bulan paling boros': 'Most expensive month', 'Rentetan terpanjang tanpa pengeluaran': 'Longest no-spend streak', 'Banyak budget yang jebol tahun ini.': 'Many budgets were broken this year.',
     'Wrap {0} kamu sudah siap 🎁': 'Your {0} Wrap is ready 🎁',
     '00 · WRAP': '00 · WRAP', '01 · TOTAL KELUAR': '01 · TOTAL SPENT', '02 · PALING BANYAK': '02 · BIGGEST', '03 · PALING HEMAT': '03 · BIGGEST SAVER',
     '04 · HARI-HARIMU': '04 · YOUR DAYS', '05 · RAPOR BUDGET': '05 · BUDGET REPORT', '06 · BIAR LEBIH HEMAT': '06 · SAVE MORE', '07 · TIPE KAMU': '07 · YOUR TYPE',

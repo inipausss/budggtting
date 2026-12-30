@@ -171,9 +171,119 @@ const WRAP_SLIDE = [
     <div ${wA(2, 'w-emo')}>${r.tipe.e}</div>
     <h1 ${wA(3, 'w-xl w-ac')}>${esc(r.tipe.nama)}</h1>
     <p ${wA(4)}>${esc(r.tipe.k)}</p>
-    <span ${wA(6, 'w-chip')}>${esc(r.tipe.tingkat)}</span>` };
+    <span ${wA(6, 'w-chip')}>${esc(r.tipe.tingkat)}</span>
+    ${wrapAdaTahun(r.key.slice(0, 4)) ? `<button type="button" ${wA(8, 'w-chip w-go')} data-y="${r.key.slice(0, 4)}" style="border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer">Lihat Wrap Tahunan ✨</button>` : ''}` };
   }
 ];
+
+// ===== WRAP TAHUNAN: dipakai ulang viewer di atas; hanya hitungan dan slide-nya yang beda =====
+// Dibuka dari tombol di slide terakhir Wrap bulanan, atau dari sidebar desktop.
+// ponytail: tipe tahunan memakai ambang wrapTipe bulanan (teksnya diganti "bulan" -> "tahun"); "hari tanpa jajan" tipe Minimalis dibandingkan rata-rata per bulan.
+// ponytail: streak dihitung dari transaksi pertama tahun itu sampai hari ini (atau 31 Des); hari lupa mencatat dianggap tanpa pengeluaran.
+const wrapAdaTahun = y => (globalData.transactions || []).some(t => String(t.tanggal).slice(0, 4) === String(y) && !netral(t));
+const wrapTahun = () => { const n = new Date(), y = n.getFullYear(); return n.getMonth() === 0 && wrapAdaTahun(y - 1) ? y - 1 : y; };
+const wrapYmd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+function wrapHitungTahun(y) {
+  const ms = [];
+  for (let m = 1; m <= 12; m++) { const k = y + '-' + String(m).padStart(2, '0'); if (wrapBulanAda(k)) ms.push(wrapHitung(k)); }
+  const S = f => ms.reduce((s, r) => s + f(r), 0), total = S(r => r.total), inc = S(r => r.inc);
+  const cm = {}; ms.forEach(r => r.cats.forEach(c => { cm[c.nama] = (cm[c.nama] || 0) + c.jumlah; }));
+  const cats = Object.keys(cm).map(c => ({ nama: c, jumlah: cm[c], pct: total ? cm[c] / total * 100 : 0 })).sort((a, b) => b.jumlah - a.jumlah);
+  const pakai = ms.filter(r => r.total > 0), byTot = pakai.slice().sort((a, b) => b.total - a.total);
+  const biggest = ms.map(r => r.biggest).filter(Boolean).sort((a, b) => b.jumlah - a.jumlah)[0] || null;
+  const boroshari = ms.map(r => r.boroshari).filter(Boolean).sort((a, b) => b.jumlah - a.jumlah)[0] || null;
+  const tx = (globalData.transactions || []).filter(t => String(t.tanggal).slice(0, 4) === String(y) && !netral(t));
+  const hariExp = new Set(tx.filter(t => t.jenis === 'Pengeluaran').map(t => String(t.tanggal).slice(0, 10)));
+  const awal = tx.map(t => String(t.tanggal).slice(0, 10)).sort()[0], akhir = y === new Date().getFullYear() ? new Date() : new Date(y, 11, 31);
+  let best = 0, run = 0, bestEnd = '';
+  for (let d = wrapTgl({ tanggal: awal }); d <= akhir; d.setDate(d.getDate() + 1)) { const s = wrapYmd(d); if (hariExp.has(s)) run = 0; else if (++run > best) { best = run; bestEnd = s; } }
+  const R = { inc, total, rate: inc > 0 ? (inc - total) / inc : null, cats, nExp: S(r => r.nExp), biggest, weekendShare: total ? S(r => r.weekendShare * r.total) / total : 0,
+    bud: [].concat(...ms.map(r => r.bud)), aman: S(r => r.aman), tanpaJajan: Math.round(S(r => r.tanpaJajan) / (ms.length || 1)) };
+  const tipe = wrapTipe(R), ganti = s => s.replace(/Bulan ini/g, 'Tahun ini').replace(/bulan ini/g, 'tahun ini').replace(/bulan depan/g, 'tahun depan').replace(/bulanmu/g, 'tahunmu');
+  tipe.k = ganti(tipe.k); tipe.tingkat = ganti(tipe.tingkat);
+  return { y, ms, count: S(r => r.count), inc, total, simpan: inc - total, rate: R.rate, cats, biggest, boroshari, boros: byTot[0] || null, hemat: byTot.length > 1 ? byTot[byTot.length - 1] : null,
+    streak: best, streakEnd: bestEnd, bud: R.bud.length, aman: R.aman, tipe };
+}
+
+const wrapBln = k => new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, 1).toLocaleDateString(LOCALE, { month: 'long' });
+const WRAP_TAHUN = [
+  r => ({ g: ['var(--primary)', WG[0]], html: `
+    ${wTag('00', 'WRAP TAHUNAN')}
+    <h1 ${wA(1, 'w-xl')}>${r.y}</h1>
+    <p ${wA(2)}>setahun penuh, dirangkum.</p>
+    <div ${wA(4, 'w-card w-row')}><span>Tercatat</span><strong>${wN(r.count, 'int', ' ' + t('transaksi'))}</strong></div>
+    <div ${wA(5, 'w-card w-row')}><span>Selama</span><strong>${wN(r.ms.length, 'int', ' ' + t('bulan'))}</strong></div>
+    <p ${wA(7, 'w-sm')}>Ketuk untuk lanjut →</p>` }),
+
+  r => ({ g: ['var(--primary)', WG[4]], html: `
+    ${wTag('01', 'TOTAL KELUAR')}
+    <p ${wA(1)}>Sepanjang ${r.y} kamu mengeluarkan</p>
+    <h1 ${wA(2, 'w-big w-ac')}>${wN(r.total)}</h1>
+    ${r.inc ? `<div ${wA(4, 'w-card w-row')}><span>Pemasukan</span><strong>${wN(r.inc)}</strong></div>
+    <span ${wA(5, 'w-chip')}>${r.simpan >= 0 ? 'Tersisa ' + format(r.simpan) + ' (' + Math.round(r.rate * 100) + '%)' : 'Defisit ' + format(-r.simpan)}</span>` : `<p ${wA(4, 'w-sm')}>Belum ada pemasukan tercatat.</p>`}` }),
+
+  r => {
+    const c = r.cats.slice(0, 3), b = r.biggest;
+    return { g: ['var(--primary)', WG[2]], html: `
+    ${wTag('02', 'PALING BANYAK')}
+    <p ${wA(1)}>Uangmu paling banyak habis di</p>
+    <h1 ${wA(2, 'w-xl w-ac')}>${c[0] ? esc(c[0].nama) : '-'}</h1>
+    <div class="w-bars">${c.map((x, i) => `<div ${wA(3 + i, 'w-card')}><span>${esc(x.nama)}</span><em>${Math.round(x.pct)}%</em><div class="w-bar"><i style="--w:${Math.round(x.pct)}%"></i></div></div>`).join('')}</div>
+    ${b ? `<p ${wA(7, 'w-sm')}>Pengeluaran terbesar setahun: ${format(b.jumlah)} · ${esc(b.keterangan || b.kategori)}</p>` : ''}` };
+  },
+
+  r => {
+    if (!r.boros) return null;
+    const mx = r.boros.total, H = r.ms.filter(m => m.total > 0);
+    return { g: ['var(--primary)', WG[1]], html: `
+    ${wTag('03', 'BULAN KE BULAN')}
+    <p ${wA(1)}>Bulan paling boros</p>
+    <h1 ${wA(2, 'w-xl w-ac')}>${esc(wrapBln(r.boros.key))}</h1>
+    <p ${wA(3, 'w-sm')}>${format(r.boros.total)}</p>
+    <div ${wA(4, 'w-cols')}>${H.map(m => `<div><i style="--h:${Math.max(4, Math.round(m.total / mx * 100))}%;${m === r.boros ? 'background:var(--primary)' : m === r.hemat ? 'background:#22c55e' : ''}"></i><span>${esc(wrapBln(m.key).slice(0, 3))}</span></div>`).join('')}</div>
+    ${r.hemat ? `<div ${wA(6, 'w-card w-row')}><span>Paling hemat: ${esc(wrapBln(r.hemat.key))}</span><strong>${format(r.hemat.total)}</strong></div>` : ''}` };
+  },
+
+  r => {
+    if (!r.boroshari && !r.streak) return null;
+    return { g: ['var(--primary)', WG[3]], html: `
+    ${wTag('04', 'HARI-HARIMU')}
+    ${r.streak ? `<p ${wA(1)}>Rentetan terpanjang tanpa pengeluaran</p>
+    <h1 ${wA(2, 'w-big w-ac')}>${wN(r.streak, 'int', ' ' + t('hari'))}</h1>
+    <p ${wA(3, 'w-sm')}>berakhir ${esc(wTgl(r.streakEnd))}</p>` : ''}
+    ${r.boroshari ? `<div ${wA(5, 'w-card w-row')}><span>Hari paling boros: ${esc(wTgl(r.boroshari.tgl))}</span><strong>${format(r.boroshari.jumlah)}</strong></div>` : ''}` };
+  },
+
+  r => {
+    if (!r.bud) return null;
+    const p = Math.round(r.aman / r.bud * 100);
+    return { g: ['var(--primary)', WG[0]], html: `
+    ${wTag('05', 'RAPOR BUDGET')}
+    <div ${wA(1, 'w-ringwrap')}><div class="w-ring" style="--t:${p}"></div><div class="w-rl"><strong>${p}%</strong><small>budget aman</small></div></div>
+    <p ${wA(3)}>${p >= 90 ? 'Hampir sempurna. Rencanamu benar-benar jalan.' : p >= 50 ? 'Sebagian besar terjaga.' : 'Banyak budget yang jebol tahun ini.'}</p>
+    <p ${wA(4, 'w-sm')}>${r.aman} dari ${r.bud} budget-bulan tidak melewati batas</p>` };
+  },
+
+  r => ({ g: [r.tipe.warna[1], 'var(--primary)'], html: `
+    <div class="w-conf">${Array.from({ length: 18 }, () => `<s style="--x:${Math.random() * 100}%;--dl:${(Math.random() * 2.5).toFixed(2)}s;--c:${Math.random() < 0.5 ? 'var(--primary)' : '#fff'}"></s>`).join('')}</div>
+    ${wTag('06', 'TIPE TAHUNAN')}
+    <p ${wA(1)}>Sepanjang ${r.y} kamu adalah</p>
+    <div ${wA(2, 'w-emo')}>${r.tipe.e}</div>
+    <h1 ${wA(3, 'w-xl w-ac')}>${esc(r.tipe.nama)}</h1>
+    <p ${wA(4)}>${esc(r.tipe.k)}</p>
+    <span ${wA(6, 'w-chip')}>${esc(r.tipe.tingkat)}</span>` })
+];
+
+(function () {
+  const s = document.createElement('style');
+  s.textContent = '.w-cols { display: flex; align-items: flex-end; gap: 5px; height: 150px; width: 100%; }' +
+    '.w-cols div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; font-size: .6rem; opacity: .95; }' +
+    '.w-cols i { display: block; width: 100%; height: 0; border-radius: 5px 5px 2px 2px; background: rgba(255,255,255,.28); transition: height 1s cubic-bezier(.2,.8,.2,1) .5s; }' +
+    '#wrap.go .w-cols i { height: var(--h); } .w-cols span { opacity: .6; }' +
+    '@media (prefers-reduced-motion: reduce) { .w-cols i { transition: none; } }';
+  document.head.appendChild(s);
+})();
 
 // ----- tampilan -----
 (function () {
@@ -246,10 +356,11 @@ const wrapEl = () => document.getElementById('wrap') || (() => {
   const e = document.createElement('div'); e.id = 'wrap';
   e.innerHTML = '<div class="w-top"></div><button type="button" class="w-x" aria-label="Tutup">✕</button><div class="w-body"></div>';
   let t0 = 0;
-  e.addEventListener('pointerdown', ev => { if (ev.target.closest('.w-x')) return; t0 = Date.now(); e.classList.add('pause'); });
+  e.addEventListener('pointerdown', ev => { if (ev.target.closest('.w-x, .w-go')) return; t0 = Date.now(); e.classList.add('pause'); });
   e.addEventListener('pointerup', ev => {
     e.classList.remove('pause');
     if (ev.target.closest('.w-x')) return tutupWrap();
+    const go = ev.target.closest('.w-go'); if (go) return openWrapTahun(+go.dataset.y);
     if (Date.now() - t0 > 250) return; // ditahan = hanya jeda
     wrapGo(ev.clientX < innerWidth / 3 ? wrapI - 1 : wrapI + 1);
   });
@@ -261,11 +372,15 @@ const wrapEl = () => document.getElementById('wrap') || (() => {
 function openWrap(key) {
   wrapR = wrapHitung(key || wrapKey());
   if (!wrapR.count) { showToast(t('Belum ada transaksi untuk dirangkum'), 1); return; }
-  wrapS = WRAP_SLIDE.map(f => f(wrapR)).filter(Boolean);
+  wrapBuka(WRAP_SLIDE.map(f => f(wrapR)).filter(Boolean));
   wrapSet('budggt_wrap', wrapR.key); wrapNag(); // sudah dilihat: titik "Baru" dan banner hilang
-  wrapEl().classList.add('on'); document.body.style.overflow = 'hidden';
-  wrapGo(0);
 }
+function openWrapTahun(y) {
+  wrapR = wrapHitungTahun(y || wrapTahun());
+  if (!wrapR.count) { showToast(t('Belum ada transaksi untuk dirangkum'), 1); return; }
+  wrapBuka(WRAP_TAHUN.map(f => f(wrapR)).filter(Boolean));
+}
+function wrapBuka(slides) { wrapS = slides; wrapEl().classList.add('on'); document.body.style.overflow = 'hidden'; wrapGo(0); }
 function tutupWrap() { const e = document.getElementById('wrap'); if (e) e.classList.remove('on', 'go'); document.body.style.overflow = ''; cancelAnimationFrame(wrapAnim); }
 
 function wrapGo(i) {
