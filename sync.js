@@ -130,5 +130,7 @@
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - terakhir > 20000) { terakhir = Date.now(); sinkron(); } });
   window.addEventListener('online', () => sinkron());
+  // ponytail: cek cloud tiap 30 detik selama layar terlihat (bukan realtime); Supabase Realtime kalau butuh seketika
+  setInterval(() => { if (document.visibilityState === 'visible') sinkron(); }, 30000);
   if (typeof module !== 'undefined') module.exports = { gabung };
 })();

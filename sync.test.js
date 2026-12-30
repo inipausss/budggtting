@@ -13,7 +13,7 @@ const srv = http.createServer((q, s) => {
 });
 const device = port => {
   const ls = {}, el = { cloudEmail: { value: 'a@b.c' }, cloudPass: { value: 'x' }, cloudUrl: { value: 'http://localhost:' + port }, cloudKey: { value: 'anon' } };
-  const ctx = { console, fetch, setTimeout, clearTimeout, alert: m => { throw new Error(m); }, confirm: () => true, Date,
+  const ctx = { console, fetch, setTimeout, clearTimeout, setInterval: () => 0, alert: m => { throw new Error(m); }, confirm: () => true, Date,
     localStorage: { getItem: k => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = String(v); }, removeItem: k => delete ls[k] },
     document: { addEventListener() {}, getElementById: id => el[id] }, window: { addEventListener() {}, CLOUD_CFG: { url: 'http://localhost:' + port, key: 'anon' } }, loadData: () => { ctx.reloaded = (ctx.reloaded || 0) + 1; } };
   ctx.window.loadData = ctx.loadData; ctx.window.cloudDirty = undefined;
