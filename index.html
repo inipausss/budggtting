@@ -444,6 +444,31 @@
       </div>
       <p id="backupInfo" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 10px;"></p>
     </div>
+
+    <!-- Sinkron antar perangkat (Supabase), lihat sync.js -->
+    <div class="list-card" style="padding: 24px;">
+      <p style="font-weight: 600; margin-bottom: 4px;">Sinkron Cloud</p>
+      <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 14px;">Masuk dengan akun yang sama di semua perangkat, datanya otomatis sama.</p>
+      <div id="cloudLogin">
+        <div id="cloudCfg">
+          <input type="text" id="cloudUrl" placeholder="Project URL (https://xxxx.supabase.co)" class="input-field" translate="no">
+          <input type="text" id="cloudKey" placeholder="anon public key" class="input-field" translate="no">
+        </div>
+        <input type="email" id="cloudEmail" placeholder="Email" class="input-field" autocomplete="username" translate="no">
+        <input type="password" id="cloudPass" placeholder="Password" class="input-field" autocomplete="current-password">
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="btn-primary" onclick="cloudMasuk(false)">Masuk akun</button>
+          <button type="button" class="btn-sec" onclick="cloudMasuk(true)">Daftar akun</button>
+        </div>
+      </div>
+      <div id="cloudIn" class="hidden">
+        <p id="cloudInfo" style="font-size: 0.8rem; margin-bottom: 12px;" translate="no"></p>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="btn-primary" onclick="cloudSinkron()"><i class="fa fa-rotate"></i> Sinkron sekarang</button>
+          <button type="button" class="btn-sec" onclick="cloudKeluar()">Keluar akun</button>
+        </div>
+      </div>
+    </div>
     </div>
   </div>
 
@@ -773,6 +798,7 @@
 <script src="gaji.js"></script>
 <script src="wrap.js"></script>
 <script src="tanya.js"></script>
+<script src="sync.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

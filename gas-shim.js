@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id);
   const empty = () => ({ accounts: [], akunHapus: [], transactions: [], budgets: [], bills: [], goals: [], debts: [], kategori: [] });
   const load = () => { try { return JSON.parse(localStorage.getItem(DB)) || empty(); } catch (e) { return empty(); } };
-  const save = d => localStorage.setItem(DB, JSON.stringify(d));
+  const save = d => { localStorage.setItem(DB, JSON.stringify(d)); if (window.cloudDirty) cloudDirty(); }; // cloudDirty: sync.js
   const cfg = () => { try { return JSON.parse(localStorage.getItem(CFG)) || {}; } catch (e) { return {}; } };
   // budget lama {kategori, batas} otomatis diubah ke format baru; id harus sama dengan migrasi di script.js
   const normB = b => b.cats ? b : {

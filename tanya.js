@@ -87,6 +87,7 @@ function tanyaCatatan(buka) { tanyaMode = buka ? 'catatan' : ''; renderTanya(); 
 function tanyaSimpanCatatan() {
   const v = document.getElementById('tqNote').value.trim().slice(0, TANYA_MAX);
   try { localStorage.setItem(TANYA_NOTE, v); } catch (e) {}
+  if (window.cloudDirty) cloudDirty();
   tanyaCatatan(false); showToast(t('Catatan disimpan'), 0);
 }
 // "ingat bahwa ..." menambah satu baris catatan tanpa memanggil Gemini (ponytail: hanya pola ini, bukan tebakan bahasa bebas)
@@ -124,7 +125,7 @@ async function tanyaKirim(teks) {
   if (ingat) {
     const baru = (tanyaNote() ? tanyaNote() + '\n' : '') + '- ' + ingat[1].trim();
     const ok = baru.length <= TANYA_MAX;
-    if (ok) try { localStorage.setItem(TANYA_NOTE, baru); } catch (e) {}
+    if (ok) try { localStorage.setItem(TANYA_NOTE, baru); if (window.cloudDirty) cloudDirty(); } catch (e) {}
     tanyaLog.push({ dari: 'u', teks }, ok ? { dari: 'a', teks: t('Oke, sudah saya catat.') } : { dari: 'a', err: 1, teks: t('Catatan sudah penuh, rapikan dulu lewat ikon catatan.') });
     tanyaSimpan(); renderTanya(); return;
   }
