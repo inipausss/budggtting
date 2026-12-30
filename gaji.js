@@ -61,7 +61,7 @@ const gajiTotal = () => gajiNilai + gajiLain;
 function gajiRiwayat() {
   const now = currentMonthKey(), per = {};
   (globalData.transactions || []).forEach(t => {
-    const k = String(t.tanggal).slice(0, 7);
+    const k = bulanHitung(t);
     if (k >= now || netral(t) || t.jenis !== 'Pengeluaran') return;
     per[k] = per[k] || {};
     per[k][t.kategori] = (per[k][t.kategori] || 0) + (Number(t.jumlah) || 0);
@@ -72,7 +72,7 @@ function gajiRiwayat() {
 }
 
 // ----- review bulan lalu: tiap budget dibandingkan dengan realisasinya di (maks) 3 bulan terakhir -----
-const gajiBulanAda = key => (globalData.transactions || []).some(t => String(t.tanggal).slice(0, 7) === key && !netral(t));
+const gajiBulanAda = key => (globalData.transactions || []).some(t => bulanHitung(t) === key && !netral(t));
 function gajiKeys() { // bulan lalu mundur, hanya bulan yang ada catatannya, berurutan tanpa celah
   const out = []; let k = prevKey(currentMonthKey());
   while (out.length < 3 && gajiBulanAda(k)) { out.push(k); k = prevKey(k); }
@@ -81,7 +81,7 @@ function gajiKeys() { // bulan lalu mundur, hanya bulan yang ada catatannya, ber
 function gajiTrxBudget(b, key) {
   const cats = new Set(b.cats.map(c => c.trim().toLowerCase()));
   return (globalData.transactions || []).filter(t => !netral(t) && t.jenis === 'Pengeluaran' &&
-    String(t.tanggal).slice(0, 7) === key && cats.has((t.kategori || '').trim().toLowerCase()));
+    bulanHitung(t) === key && cats.has((t.kategori || '').trim().toLowerCase()));
 }
 const gajiJumlah = list => list.reduce((s, t) => s + (Number(t.jumlah) || 0), 0);
 const gajiBatas = (b, key) => b.periode === 'mingguan' ? b.batas * daysIn(key) / 7 : b.batas;

@@ -87,6 +87,7 @@
   }
 
   const api = {
+    setGeserGaji(n) { const d = load(); d.geserGaji = Math.min(31, Math.max(0, Number(n) || 0)); save(d); },
     getFullData() {
       const d = load();
       const accountSummary = d.accounts.map(a => {
@@ -96,7 +97,7 @@
         });
         return { id: a.id, nama: a.nama, jenis: a.jenis, nomor: a.nomor || '', saldoAkhir: s };
       });
-      return { user: 'Pengguna', accounts: d.accounts, akunHapus: d.akunHapus || [], accountSummary, transactions: d.transactions, budgets: (d.budgets || []).map(normB), bills: d.bills || [], goals: d.goals || [], debts: d.debts || [], kategori: d.kategori || [] };
+      return { user: 'Pengguna', geserGaji: d.geserGaji || 0, accounts: d.accounts, akunHapus: d.akunHapus || [], accountSummary, transactions: d.transactions, budgets: (d.budgets || []).map(normB), bills: d.bills || [], goals: d.goals || [], debts: d.debts || [], kategori: d.kategori || [] };
     },
     addAccount(a) {
       const d = load();
@@ -140,7 +141,7 @@
     updateTransaction(t) {
       const d = load();
       const i = d.transactions.findIndex(x => x.id === t.id);
-      if (i > -1) { d.transactions[i] = Object.assign({}, t, { jumlah: Number(t.jumlah) || 0 }); save(d); }
+      if (i > -1) { d.transactions[i] = Object.assign({}, t, { jumlah: Number(t.jumlah) || 0 }); if (!t.bulan) delete d.transactions[i].bulan; save(d); }
     },
     deleteTransaction(id) {
       const d = load();

@@ -11,8 +11,18 @@ function currentMonthKey() {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
 }
 
+// bulan tempat transaksi dihitung: t.bulan (pilihan manual) > aturan gaji (tgl >= batas dihitung bulan depan) > bulan dari tanggalnya
+// ponytail: aturan hanya untuk Pemasukan berkategori "Gaji"; saldo dompet tidak terpengaruh (pakai tanggal asli).
+function bulanHitung(t) {
+  const tg = String(t.tanggal || ''), k = tg.slice(0, 7);
+  if (/^\d{4}-\d{2}$/.test(t.bulan || '')) return t.bulan;
+  const g = Number(globalData.geserGaji) || 0;
+  if (g && t.jenis === 'Pemasukan' && String(t.kategori || '').trim().toLowerCase() === 'gaji' && Number(tg.slice(8, 10)) >= g) { const [y, m] = k.split('-').map(Number); const d = new Date(y, m, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+  return k;
+}
+
 function inMonth(list, key) {
-  return (list || []).filter(t => (t.tanggal || '').slice(0, 7) === key);
+  return (list || []).filter(t => bulanHitung(t) === key);
 }
 
 function monthLabel(key) {
@@ -223,7 +233,7 @@ function renderRecapHistory() {
   if (!box) return;
 
   const keys = [...new Set((globalData.transactions || [])
-    .map(t => (t.tanggal || '').slice(0, 7))
+    .map(bulanHitung)
     .filter(k => /^\d{4}-\d{2}$/.test(k)))].sort().reverse();
 
   if (keys.length === 0) {
@@ -501,6 +511,7 @@ function openPage(id) {
 
 // RENDER SELURUH UI DARI DATA LOKAL
 function renderAllLocalUI() {
+  const pg = document.getElementById('prefGeser'); if (pg && document.activeElement !== pg) pg.value = globalData.geserGaji || '';
   const defaultName = (globalData.user || "Pengguna").split('@')[0];
   const savedName = localStorage.getItem('user_display_name') || defaultName;
   updateGreeting(savedName);
@@ -1427,6 +1438,7 @@ function initFormListeners() {
       const updatedTrx = {
         id: document.getElementById("editId").value,
         tanggal: document.getElementById("editTanggal").value,
+        bulan: document.getElementById("editBulan").value || undefined,
         jenis: document.getElementById("editJenis").value,
         kategori: document.getElementById("editKategori").value,
         keterangan: document.getElementById("editKeterangan").value,
@@ -1449,6 +1461,7 @@ function initFormListeners() {
         .updateTransaction({
           id: updatedTrx.id,
           tanggal: updatedTrx.tanggal,
+          bulan: updatedTrx.bulan || '',
           jenis: updatedTrx.jenis,
           kategori: updatedTrx.kategori,
           keterangan: updatedTrx.keterangan,
@@ -1466,6 +1479,7 @@ function openEditTrx(id) {
   document.getElementById("editId").value = t.id;
   document.getElementById("editJenis").value = t.jenis;
   document.getElementById("editTanggal").value = t.tanggal;
+  document.getElementById("editBulan").value = t.bulan || "";
   document.getElementById("editKategori").value = t.kategori;
   document.getElementById("editKeterangan").value = t.keterangan || "";
   document.getElementById("editJumlah").value = formatRupiahInput(t.jumlah);
@@ -2115,6 +2129,10 @@ function handleReceipt(e) {
     img.src = evt.target.result;
   };
   reader.readAsDataURL(file);
+}
+
+function simpanGeser(v) {
+  google.script.run.withSuccessHandler(() => { loadData(); showToast(t('Tersimpan'), 0); }).setGeserGaji(v);
 }
 
 // SIMPAN PREFERENSI PROFIL

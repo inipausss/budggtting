@@ -20,12 +20,12 @@ const WRAP_TIPE = {
 };
 
 // ----- mesin hitung: satu objek berisi semua angka yang dipakai slide -----
-const wrapBulanAda = k => (globalData.transactions || []).some(t => String(t.tanggal).slice(0, 7) === k && !netral(t));
+const wrapBulanAda = k => (globalData.transactions || []).some(t => bulanHitung(t) === k && !netral(t));
 const wrapKey = () => { const p = prevKey(currentMonthKey()); return wrapBulanAda(p) ? p : currentMonthKey(); };
 const wrapTgl = t => { const [y, m, d] = String(t.tanggal).slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d); };
 
 function wrapHitung(key) {
-  const mine = k => (globalData.transactions || []).filter(t => String(t.tanggal).slice(0, 7) === k && !netral(t));
+  const mine = k => (globalData.transactions || []).filter(t => bulanHitung(t) === k && !netral(t));
   const tx = mine(key), exp = tx.filter(t => t.jenis === 'Pengeluaran');
   const n = t => Number(t.jumlah) || 0, sum = l => l.reduce((s, t) => s + n(t), 0);
   const inc = sum(tx.filter(t => t.jenis === 'Pemasukan')), total = sum(exp), prevExp = sum(mine(prevKey(key)).filter(t => t.jenis === 'Pengeluaran'));
@@ -180,7 +180,7 @@ const WRAP_SLIDE = [
 // Dibuka dari tombol di slide terakhir Wrap bulanan, atau dari sidebar desktop.
 // ponytail: tipe tahunan memakai ambang wrapTipe bulanan (teksnya diganti "bulan" -> "tahun"); "hari tanpa jajan" tipe Minimalis dibandingkan rata-rata per bulan.
 // ponytail: streak dihitung dari transaksi pertama tahun itu sampai hari ini (atau 31 Des); hari lupa mencatat dianggap tanpa pengeluaran.
-const wrapAdaTahun = y => (globalData.transactions || []).some(t => String(t.tanggal).slice(0, 4) === String(y) && !netral(t));
+const wrapAdaTahun = y => (globalData.transactions || []).some(t => bulanHitung(t).slice(0, 4) === String(y) && !netral(t));
 const wrapTahun = () => { const n = new Date(), y = n.getFullYear(); return n.getMonth() === 0 && wrapAdaTahun(y - 1) ? y - 1 : y; };
 const wrapYmd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
@@ -193,7 +193,7 @@ function wrapHitungTahun(y) {
   const pakai = ms.filter(r => r.total > 0), byTot = pakai.slice().sort((a, b) => b.total - a.total);
   const biggest = ms.map(r => r.biggest).filter(Boolean).sort((a, b) => b.jumlah - a.jumlah)[0] || null;
   const boroshari = ms.map(r => r.boroshari).filter(Boolean).sort((a, b) => b.jumlah - a.jumlah)[0] || null;
-  const tx = (globalData.transactions || []).filter(t => String(t.tanggal).slice(0, 4) === String(y) && !netral(t));
+  const tx = (globalData.transactions || []).filter(t => bulanHitung(t).slice(0, 4) === String(y) && !netral(t));
   const hariExp = new Set(tx.filter(t => t.jenis === 'Pengeluaran').map(t => String(t.tanggal).slice(0, 10)));
   const awal = tx.map(t => String(t.tanggal).slice(0, 10)).sort()[0], akhir = y === new Date().getFullYear() ? new Date() : new Date(y, 11, 31);
   let best = 0, run = 0, bestEnd = '';
