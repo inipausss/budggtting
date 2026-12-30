@@ -4,18 +4,19 @@
 // Backup Google Sheet (Preferensi) tetap jalan sebagai cadangan kedua.
 (function () {
   const K = 'budggt_cloud', DB = 'budggt_db', NOTE = 'budggt_tanya_note', GAJI = 'budggt_gaji', SEBELUM = 'budggt_db_sebelum_sync';
-  const DEF = { url: '', key: '' }; // ponytail: isi dengan Project URL + anon key supaya tidak perlu ditempel di tiap perangkat
+  const DEF = Object.assign({ url: 'https://igkynqlquenzfjfuemvk.supabase.co', key: 'sb_publishable_34qFZKVTtIPabTyp210ZcQ_DYXvopiW' }, window.CLOUD_CFG); // CLOUD_CFG: hanya dipakai sync.test.js; // kunci publishable memang publik; yang menjaga data adalah RLS di tabel
   const $ = id => document.getElementById(id);
   const st = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } };
   const put = o => localStorage.setItem(K, JSON.stringify(Object.assign(st(), o)));
-  const base = () => (DEF.url || st().url || '').replace(/\/+$/, '');
+  const base = () => (DEF.url || st().url || '').replace(/\/+$/, '').replace(/\/(rest|auth)\/v1$/, ''); // tahan kalau yang ditempel berakhiran /rest/v1/
   const anon = () => DEF.key || st().key || '';
 
   async function http(path, o) {
     o = o || {};
     const r = await fetch(base() + path, {
       method: o.method || 'GET',
-      headers: Object.assign({ apikey: anon(), 'Content-Type': 'application/json', Authorization: 'Bearer ' + (o.token || anon()) }, o.prefer ? { Prefer: o.prefer } : {}),
+      // kunci publishable bukan JWT: cukup di header apikey; Authorization hanya diisi token login pengguna
+      headers: Object.assign({ apikey: anon(), 'Content-Type': 'application/json' }, o.token ? { Authorization: 'Bearer ' + o.token } : {}, o.prefer ? { Prefer: o.prefer } : {}),
       body: o.body ? JSON.stringify(o.body) : undefined
     });
     const t = await r.text(); let j = null;
