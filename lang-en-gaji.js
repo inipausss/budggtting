@@ -2,12 +2,12 @@
 // ponytail: kunci yang sudah ada di lang-en.js tidak ditimpa (Object.assign dibalik), jadi terjemahan lama tetap menang.
 (function () {
   const baru = {
-    'Tanya': 'Ask', 'Catatan Budggt': 'Budggt notes', 'Catatan disimpan': 'Notes saved',
+    'Tanya': 'Ask', 'Catatan Savvy': 'Savvy notes', 'Catatan disimpan': 'Notes saved',
     'Catatan ini ikut dikirim ke Gemini tiap kamu bertanya, supaya jawabannya kenal kamu. Tulis seperlunya, satu fakta per baris.': 'These notes are sent to Gemini with every question so answers fit you. Keep it short, one fact per line.',
     'Contoh: Lagi nabung DP rumah': 'Example: Saving for a house down payment',
     'Tulis "ingat bahwa ..." untuk menyimpan catatan tentang dirimu.': 'Type "remember that ..." to save a note about yourself.',
     'Oke, sudah saya catat.': 'Okay, noted.', 'Catatan sudah penuh, rapikan dulu lewat ikon catatan.': 'Notes are full, tidy them up using the notes icon first.',
-    'Tanya Budggt': 'Ask Budggt', 'Hapus riwayat': 'Clear history', 'Tulis pertanyaan...': 'Type a question...', 'Gagal': 'Failed',
+    'Tanya Savvy': 'Ask Savvy', 'Hapus riwayat': 'Clear history', 'Tulis pertanyaan...': 'Type a question...', 'Gagal': 'Failed',
     'Tanya apa saja soal uangmu, atau soal keuangan secara umum.': 'Ask anything about your money, or about personal finance in general.',
     'Kenapa bulan ini boros?': 'Why am I overspending this month?', 'Sisa budget bulan ini berapa?': 'How much budget is left this month?',
     'Bandingkan dengan bulan lalu': 'Compare with last month', 'Kalau aku nabung Rp500.000 per bulan, aman nggak?': 'If I save Rp500,000 a month, will I be okay?',
@@ -32,7 +32,7 @@
     'Lewati, pakai jawaban bulan lalu': 'Skip, use last month\'s answers',
     'Berapa gaji yang kamu terima?': 'How much salary did you receive?',
     'Pakai gaji terakhir tercatat · {0}': 'Use last recorded salary · {0}',
-    'Budggt. membagi gajimu ke kebutuhan pokok, saving, dana darurat, dan uang bebas, lalu menyesuaikannya dengan kebiasaan dan bulan lalumu.': 'Budggt. splits your salary into essentials, saving, emergency fund and free money, then adjusts it to your habits and last month.',
+    'Savvy. membagi gajimu ke kebutuhan pokok, saving, dana darurat, dan uang bebas, lalu menyesuaikannya dengan kebiasaan dan bulan lalumu.': 'Savvy. splits your salary into essentials, saving, emergency fund and free money, then adjusts it to your habits and last month.',
     'Review bulan lalu': 'Last month\'s review',
     'Belum ada catatan bulan lalu, jadi belum ada yang bisa direview. Saran di bawah memakai pembagian standar dan jawabanmu.': 'No records from last month yet, so there is nothing to review. The suggestion below uses the standard split and your answers.',
     'Masuk': 'In', 'Keluar': 'Out', 'Hemat': 'Saved', 'Defisit': 'Deficit',

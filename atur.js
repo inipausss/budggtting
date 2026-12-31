@@ -1,4 +1,4 @@
-// Tambahan untuk Budggt.:
+// Tambahan untuk Savvy.:
 //  1) Atur kategori di halaman Catat Transaksi: ganti nama, ganti ikon, geser urutan, hapus.
 //  2) Hapus rekening (bank / cash / e-wallet) tidak menghapus transaksinya.
 // Dimuat otomatis oleh gas-shim.js setelah script.js selesai; index.html tidak perlu diubah.

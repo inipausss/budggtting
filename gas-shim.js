@@ -12,7 +12,7 @@
     nama: b.nama || String(b.kategori || '').trim(), batas: Number(b.batas) || 0, periode: 'bulanan',
     cats: b.kategori ? [String(b.kategori).trim()] : [], alert: 80
   };
-  // catatan Tanya Budggt tersimpan di localStorage sendiri; ikut backup/restore lewat dua fungsi ini
+  // catatan Tanya Savvy tersimpan di localStorage sendiri; ikut backup/restore lewat dua fungsi ini
   const NOTE = 'budggt_tanya_note';
   const dataBackup = () => Object.assign(load(), { catatan: localStorage.getItem(NOTE) || '' });
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
@@ -240,7 +240,7 @@
     },
     
       async parseReceiptWithGemini(img) { return (await remote('scan', { image: img })).data; }, // butuh internet
-      async tanya(p) { return (await remote('ask', p)).data; } // Tanya Budggt, butuh internet
+      async tanya(p) { return (await remote('ask', p)).data; } // Tanya Savvy, butuh internet
   };
 
   function runner(ok, fail) {

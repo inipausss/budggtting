@@ -74,7 +74,7 @@ function tanyaHasilCari(kata, dariBulan) {
 // ponytail: riwayat hanya di HP ini (30 pesan terakhir), tidak ikut backup
 const TANYA_KEY = 'budggt_tanya', TANYA_NOTE = 'budggt_tanya_note';
 const TANYA_CHIP = ['Kenapa bulan ini boros?', 'Sisa budget bulan ini berapa?', 'Bandingkan dengan bulan lalu', 'Kalau aku nabung Rp500.000 per bulan, aman nggak?'];
-let tanyaLog = [], tanyaSibuk = false, tanyaMode = ''; // tanyaMode 'catatan' = layar Catatan Budggt
+let tanyaLog = [], tanyaSibuk = false, tanyaMode = ''; // tanyaMode 'catatan' = layar Catatan Savvy
 const TANYA_MAX = 1500; // panjang catatan; ikut dikirim tiap pertanyaan, jadi dijaga pendek
 try { tanyaLog = JSON.parse(localStorage.getItem(TANYA_KEY) || '[]'); } catch (e) {}
 
