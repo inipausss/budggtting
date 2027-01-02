@@ -20,17 +20,20 @@ const TK_DESAIN = [
 const tkAktif = {}; // kunci grup -> indeks kartu yang terbuka (default: paling bawah)
 let tkPilihId = '';
 
-function tkDesainDari(a) {
+function tkDesainDari(a, prev) { // prev: desain kartu di atasnya; bawaan dibuat beda supaya batas antar kartu tetap terlihat tanpa bayangan
+  const p = TK_DESAIN.find(d => d.id === a.desain); if (p) return p;
   const h = [...String(a.id)].reduce((s, c) => s + c.charCodeAt(0), 0);
-  return TK_DESAIN.find(d => d.id === a.desain) || TK_DESAIN[h % TK_DESAIN.length];
+  let i = h % TK_DESAIN.length; if (prev && TK_DESAIN[i] === prev) i = (i + 1) % TK_DESAIN.length;
+  return TK_DESAIN[i];
 }
 const tkBg = d => (d.img ? `url(${d.img}) center/cover` : d.bg);
 const tkY = (i, aktif) => i * TK_STRIP + (i > aktif ? TK_H - TK_STRIP : 0);
 
 function tumpukHtml(items, t, key) {
   const aktif = tkAktif[key] != null ? Math.min(tkAktif[key], items.length - 1) : items.length - 1;
+  let prevD = null;
   return `<div class="tk-stack" id="tk-${key}" style="height:${(items.length - 1) * TK_STRIP + TK_H}px">` + items.map((a, i) => {
-    const saldo = Number(a.saldoAkhir) || 0, d = tkDesainDari(a);
+    const saldo = Number(a.saldoAkhir) || 0, d = tkDesainDari(a, prevD); prevD = d;
     const nomor = (a.nomor && a.nomor !== '-' && a.nomor !== 'undefined') ? a.nomor : '';
     const lbl = a.jenis === 'Bank' ? 'Nomor rekening' : (a.jenis === 'Dompet Digital' ? 'Nomor HP' : 'Keterangan');
     return `<div class="tk-kartu ${i === aktif ? 'on' : ''}" style="transform:translateY(${tkY(i, aktif)}px);z-index:${i};background:${tkBg(d)}" onclick="tkPilih('${key}', ${i})">

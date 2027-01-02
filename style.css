@@ -1349,9 +1349,8 @@
 
 /* ===== Dompet bertumpuk (tumpuk.js) ===== */
 .tk-stack { position: relative; margin-bottom: 8px; }
-.tk-kartu { position: absolute; left: 0; right: 0; height: 224px; border-radius: 26px; overflow: hidden; cursor: pointer; color: #fff; background-size: cover; filter: brightness(.92);
-  box-shadow: 0 -6px 18px rgba(0,0,0,.3); will-change: transform; transition: transform .8s cubic-bezier(.22,1,.36,1) var(--dl, 0ms), filter .5s ease var(--dl, 0ms); }
-.tk-kartu.on { filter: none; }
+.tk-kartu { position: absolute; left: 0; right: 0; height: 224px; border-radius: 26px; overflow: hidden; cursor: pointer; color: #fff; background-size: cover;
+  will-change: transform; transition: transform .8s cubic-bezier(.22,1,.36,1) var(--dl, 0ms); } /* tanpa bayangan/pemisah: kartu saling menimpa rata */
 .tk-bar { position: absolute; left: 16px; right: 16px; top: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .tk-nama, .tk-saldo { background: rgba(0,0,0,.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 30px; font-weight: 600; color: #fff; }
 .tk-nama { display: flex; align-items: center; gap: 9px; padding: 6px 15px 6px 6px; font-size: 1rem; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
