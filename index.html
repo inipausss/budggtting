@@ -489,6 +489,16 @@
     </div>
   </div>
 
+  <div id="modalDesain" class="modal hidden">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="font-size: 1.15rem; font-weight: 600;">Desain Kartu</h3>
+        <button onclick="toggleModal('modalDesain')" style="background:none; border:none; font-size: 1.4rem; color: #94a3b8; cursor: pointer;">&times;</button>
+      </div>
+      <div id="tkGrid" class="tk-grid"></div>
+    </div>
+  </div>
+
   <div id="modalTanya" class="modal hidden">
     <div class="modal-content tq-sheet">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
@@ -805,6 +815,7 @@
 <script src="kartu.js"></script>
 <script src="gaji.js"></script>
 <script src="wrap.js"></script>
+<script src="tumpuk.js"></script>
 <script src="tanya.js"></script>
 <script src="sync.js"></script>
 <script src="script.js"></script>

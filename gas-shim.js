@@ -87,6 +87,7 @@
   }
 
   const api = {
+    setDesainDompet(id, desain) { const d = load(), a = d.accounts.find(x => x.id === id); if (a) { a.desain = desain; save(d); } },
     setGeserGaji(n) { const d = load(); d.geserGaji = Math.min(31, Math.max(0, Number(n) || 0)); save(d); },
     getFullData() {
       const d = load();
@@ -119,7 +120,7 @@
       const d = load();
       const i = d.accounts.findIndex(x => x.id === a.id);
       if (i > -1) {
-        d.accounts[i] = { id: a.id, nama: a.nama, jenis: a.jenis, nomor: a.nomor || '', saldoAwal: Number(a.saldoAwal) || 0 };
+        d.accounts[i] = Object.assign({}, d.accounts[i], { id: a.id, nama: a.nama, jenis: a.jenis, nomor: a.nomor || '', saldoAwal: Number(a.saldoAwal) || 0 }); // Object.assign: desain kartu tidak hilang saat ubah
         save(d);
       }
     },

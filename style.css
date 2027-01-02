@@ -1346,3 +1346,28 @@
     @keyframes dkPop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
     @keyframes dkOut { to { opacity: 0; transform: scale(0.96); } }
   }
+
+/* ===== Dompet bertumpuk (tumpuk.js) ===== */
+.tk-stack { position: relative; margin-bottom: 8px; }
+.tk-kartu { position: absolute; left: 0; right: 0; height: 224px; border-radius: 26px; overflow: hidden; cursor: pointer; color: #fff; background-size: cover; filter: brightness(.92);
+  box-shadow: 0 -6px 18px rgba(0,0,0,.3); will-change: transform; transition: transform .8s cubic-bezier(.22,1,.36,1) var(--dl, 0ms), filter .5s ease var(--dl, 0ms); }
+.tk-kartu.on { filter: none; }
+.tk-bar { position: absolute; left: 16px; right: 16px; top: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tk-nama, .tk-saldo { background: rgba(0,0,0,.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 30px; font-weight: 600; color: #fff; }
+.tk-nama { display: flex; align-items: center; gap: 9px; padding: 6px 15px 6px 6px; font-size: 1rem; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tk-logo { flex: none; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.92); color: #000; display: grid; place-items: center; font-weight: 800; font-size: .8rem; }
+.tk-saldo { padding: 8px 16px; font-size: .92rem; white-space: nowrap; }
+.tk-saldo.neg { color: #ff9a9a; }
+.tk-isi { position: absolute; inset: 72px 16px 16px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+.tk-kartu.on .tk-isi { opacity: 1; transform: none; pointer-events: auto; transition: opacity .5s ease .3s, transform .6s cubic-bezier(.22,1,.36,1) .3s; }
+.tk-no { font-size: 1.05rem; font-weight: 600; letter-spacing: 1px; word-break: break-all; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.tk-no small { display: block; font-size: .7rem; font-weight: 500; letter-spacing: 0; opacity: .85; margin-bottom: 2px; }
+.tk-act { display: flex; gap: 8px; justify-content: flex-end; }
+.tk-act button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; cursor: pointer; font-size: .9rem; }
+.tk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; max-height: 60vh; overflow: auto; }
+.tk-opt { cursor: pointer; }
+.tk-opt div { aspect-ratio: 1.586; border-radius: 14px; border: 2px solid transparent; background-size: cover; }
+.tk-opt.on div { border-color: var(--text-main); }
+.tk-opt span { display: block; margin-top: 5px; font-size: .82rem; color: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) { .tk-kartu, .tk-isi { transition-duration: .01s !important; transition-delay: 0s !important; } }
+@media (min-width: 1024px) { #accountGrid .wl-section > .tk-stack { grid-column: 1 / -1; max-width: 520px; width: 100%; } }
