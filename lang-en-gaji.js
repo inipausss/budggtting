@@ -88,7 +88,6 @@
     'Bulan paling boros': 'Most expensive month', 'Rentetan terpanjang tanpa pengeluaran': 'Longest no-spend streak', 'Banyak budget yang jebol tahun ini.': 'Many budgets were broken this year.',
     'Gajian Akhir Bulan': 'Month-End Payday', 'Gaji yang masuk pada tanggal ini atau setelahnya dihitung sebagai pemasukan bulan berikutnya. Kosongkan untuk mematikan.': 'Salary received on or after this date counts as next month\'s income. Leave empty to turn off.',
     'Dihitung ke bulan (kosongkan = otomatis)': 'Counted in month (empty = automatic)', 'Tersimpan': 'Saved',
-    'Desain Kartu': 'Card Design', 'Desain': 'Design',
     'Wrap {0} kamu sudah siap 🎁': 'Your {0} Wrap is ready 🎁',
     '00 · WRAP': '00 · WRAP', '01 · TOTAL KELUAR': '01 · TOTAL SPENT', '02 · PALING BANYAK': '02 · BIGGEST', '03 · PALING HEMAT': '03 · BIGGEST SAVER',
     '04 · HARI-HARIMU': '04 · YOUR DAYS', '05 · RAPOR BUDGET': '05 · BUDGET REPORT', '06 · BIAR LEBIH HEMAT': '06 · SAVE MORE', '07 · TIPE KAMU': '07 · YOUR TYPE',

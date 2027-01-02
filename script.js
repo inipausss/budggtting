@@ -855,7 +855,7 @@ function renderAccounts(list) {
     return `<div class="wl-section">` +
       walletHeadHtml(t.judul, total, `openAddAcc('${t.jenis}')`, 'Tambah ' + t.kosong) +
       (items.length
-        ? tumpukHtml(items, t, t.jenis.replace(/\W/g, ''))
+        ? items.map(a => accountCardHtml(a, t)).join('')
         : `<div class="wl-empty"><i class="fa ${t.ic}"></i><p>Belum ada ${t.kosong}</p><small>Tap + di kanan atas untuk menambah</small></div>`) +
       `</div>`;
   }).join('');
