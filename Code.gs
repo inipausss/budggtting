@@ -73,7 +73,7 @@ function backup(d) {
     (d.kategori || []).map(function (k) {
       return [k.nama, k.jenis, k.ikon || '', k.hidden ? 1 : 0, me, typeof k.urut === 'number' ? k.urut : '', k.warna || ''];
     }));
-  // Catatan Savvy (memori chat): satu sel teks, kolom A diformat teks supaya tidak dibaca sebagai rumus
+  // Catatan Budggtt (memori chat): satu sel teks, kolom A diformat teks supaya tidak dibaca sebagai rumus
   writeSheet('Notes', ['Catatan'], [[String(d.catatan || '').slice(0, 1500)]], ['A']);
   // jumlah baris yang ditulis, ditampilkan di HP supaya kelihatan apa saja yang ikut ter-backup
   return { ok: true, n: { rekening: accounts.length, transaksi: transactions.length, tagihan: (d.bills || []).length, utang: (d.debts || []).length, goal: (d.goals || []).length, budget: (d.budgets || []).length } };
@@ -159,13 +159,13 @@ function scan(base64Image) {
   };
 }
 
-// ===== Tanya Savvy: Gemini menjelaskan, hitungan dilakukan app. Dipanggil 1x, atau 2x bila Gemini minta 'cari'/'simulasi' (b.hasil terisi di panggilan kedua) =====
+// ===== Tanya Budggtt: Gemini menjelaskan, hitungan dilakukan app. Dipanggil 1x, atau 2x bila Gemini minta 'cari'/'simulasi' (b.hasil terisi di panggilan kedua) =====
 function ask(b) {
   var key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
   var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=' + key;
   var cut = function (s, n) { return String(s || '').slice(0, n); };
   var en = b.bahasa === 'en';
-  var sys = 'Kamu Savvy, asisten keuangan pribadi di dalam aplikasi budgeting. Jawab singkat (maks 6 kalimat), ramah, dalam bahasa ' + (en ? 'Inggris' : 'Indonesia') + '. ' +
+  var sys = 'Kamu Budggtt, asisten keuangan pribadi di dalam aplikasi budgeting. Jawab singkat (maks 6 kalimat), ramah, dalam bahasa ' + (en ? 'Inggris' : 'Indonesia') + '. ' +
     'Boleh menjawab pertanyaan keuangan umum (menabung, investasi dasar, istilah). Di luar keuangan, tolak sopan dalam satu kalimat. ' +
     'Data pengguna ada di DATA dan HASIL. Pakai angkanya apa adanya, JANGAN menjumlah banyak angka sendiri (selisih dua angka boleh), sebut dasarnya (bulan / jumlah transaksi). Jangan mengarang data yang tidak ada. ' +
     'Untuk hal yang berubah-ubah (harga, bunga, kurs hari ini) katakan kamu tidak punya data terkini. Untuk keputusan besar, ingatkan ini saran umum. Tulis uang seperti Rp1.250.000. ' +

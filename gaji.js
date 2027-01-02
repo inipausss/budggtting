@@ -209,7 +209,7 @@ function gajiGambar() {
       <p class="gj-q">Berapa gaji yang kamu terima?</p>
       <div class="bf-amount"><span>Rp</span><input type="text" inputmode="numeric" id="gajiInput" placeholder="0" value="${gajiNilai ? formatRupiahInput(gajiNilai) : ''}" oninput="this.value = formatRupiahInput(this.value); gajiNilai = gajiAngka(this.value)"></div>
       ${saran ? `<button type="button" class="gj-chip" onclick="gajiNilai = ${saran}; gajiGambar()">Pakai gaji terakhir tercatat · ${format(saran)}</button>` : ''}
-      <p class="bf-hint" style="margin-top: 22px;">Savvy. membagi gajimu ke kebutuhan pokok, saving, dana darurat, dan uang bebas, lalu menyesuaikannya dengan kebiasaan dan bulan lalumu.</p>`;
+      <p class="bf-hint" style="margin-top: 22px;">Budggtt. membagi gajimu ke kebutuhan pokok, saving, dana darurat, dan uang bebas, lalu menyesuaikannya dengan kebiasaan dan bulan lalumu.</p>`;
     setTimeout(() => { const el = document.getElementById('gajiInput'); if (el && !gajiNilai) el.focus(); }, 50);
   } else if (gajiLangkah === 2) gajiTanya(body);
   else if (gajiLangkah === 3) gajiReviewView(body);
